@@ -1,7 +1,7 @@
-const version='dogu-kar-v1'
+const version='dogu-locked-v2'
 const files=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'].map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
+self.addEventListener('activate',e=>e.waitUntil(caches.delete('dogu-kar-v1').then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||!files.includes(e.request.url))return
  e.respondWith(fetch(e.request).then(async r=>{if(r.ok)await (await caches.open(version)).put(e.request,r.clone());return r}).catch(()=>caches.match(e.request)))
